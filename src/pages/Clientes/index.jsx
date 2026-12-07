@@ -605,7 +605,13 @@ const Clientes = () => {
     const fetchClientes = useCallback(async () => {
         try {
             const termo = busca.trim() || undefined;
-            const data = await clienteService.getAllClientes(termo);
+            // CPF/CNPJ é salvo só com números: aceita a busca com pontos, barra e hífen
+            const documento = /^(?=.*\d)[\d./\-\s]+$/.test(termo || '') ? termo.replace(/\D/g, '') : null;
+            let data = await clienteService.getAllClientes(documento || termo);
+            // Cadastros antigos podem ter sido gravados com a pontuação
+            if (documento && documento !== termo && data.length === 0) {
+                data = await clienteService.getAllClientes(termo);
+            }
             setClientes(data);
         } catch (err) {
             console.error('Erro ao buscar clientes:', err);
