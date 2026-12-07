@@ -8,6 +8,7 @@ import * as clienteService from '../../services/clienteService';
 import * as fornecedorService from '../../services/fornecedorService';
 import { Card, Button, Form, Input, Select, InputNumber, Space, message, Spin } from 'antd';
 import { Typography } from 'antd';
+import { filtrarCliente } from '../../utils/textUtils';
 
 const fadeUp = keyframes`
   from { opacity: 0; transform: translateY(24px); }
@@ -358,7 +359,7 @@ const NotaFiscalForm = () => {
               <Select
                 allowClear
                 showSearch
-                optionFilterProp="label"
+                filterOption={filtrarCliente(clientes)}
                 placeholder="Selecione o cliente"
                 options={clientes.map((c) => ({ value: c.id, label: c.nomeCompleto || c.nome || `Cliente #${c.id}` }))}
                 onChange={() => form.setFieldValue('fornecedorId', undefined)}

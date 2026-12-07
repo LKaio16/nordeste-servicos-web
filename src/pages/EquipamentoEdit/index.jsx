@@ -5,6 +5,7 @@ import { FiArrowLeft, FiSave, FiTool, FiUser } from 'react-icons/fi';
 import { getEquipamentoById, updateEquipamento } from '../../services/equipamentoService';
 import { getAllClientes } from '../../services/clienteService';
 import { Form, Input, Select, message, Spin, Row, Col } from 'antd';
+import { filtrarCliente } from '../../utils/textUtils';
 
 const fadeUp = keyframes`
     from { opacity: 0; transform: translateY(24px); }
@@ -230,10 +231,7 @@ function EquipamentoEditPage() {
                                         <Select
                                             placeholder="Selecione o cliente proprietário"
                                             showSearch
-                                            optionFilterProp="children"
-                                            filterOption={(input, option) =>
-                                                option.children.toLowerCase().indexOf(input.toLowerCase()) >= 0
-                                            }
+                                            filterOption={filtrarCliente(clientes)}
                                         >
                                             {clientes.map(cliente => (
                                                 <Select.Option key={cliente.id} value={cliente.id}>

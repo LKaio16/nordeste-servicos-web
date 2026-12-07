@@ -7,6 +7,7 @@ import * as clienteService from '../../services/clienteService';
 import * as equipamentoService from '../../services/equipamentoService';
 import * as usuarioService from '../../services/usuarioService';
 import { Form, Input, Select, message, Spin, Row, Col } from 'antd';
+import { filtrarCliente } from '../../utils/textUtils';
 
 const { TextArea } = Input;
 const { Option } = Select;
@@ -391,7 +392,7 @@ function OrdemServicoEditPage() {
                                         <Select
                                             placeholder="Selecione um cliente"
                                             showSearch
-                                            optionFilterProp="children"
+                                            filterOption={filtrarCliente(clientes)}
                                             onChange={handleClienteChange}
                                             loading={loadingClientes}
                                             allowClear

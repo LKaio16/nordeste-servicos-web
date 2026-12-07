@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import orcamentoService from '../../services/orcamentoService';
-import { capitalizeFirst } from '../../utils/textUtils';
+import { filtrarCliente, capitalizeFirst } from '../../utils/textUtils';
 import { getAllClientes } from '../../services/clienteService';
 import * as osService from '../../services/osService';
 import { pecaMaterialService } from '../../services/pecaMaterialService';
@@ -952,10 +952,7 @@ function OrcamentoCreatePage() {
                                 <Select
                                     placeholder="Selecione um cliente"
                                     showSearch
-                                    optionFilterProp="label"
-                                    filterOption={(input, option) =>
-                                        (option.label || '').toString().toLowerCase().indexOf(input.toLowerCase()) >= 0
-                                    }
+                                    filterOption={filtrarCliente(clientes)}
                                     onChange={handleClienteChange}
                                     allowClear
                                 >

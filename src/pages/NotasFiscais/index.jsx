@@ -21,6 +21,7 @@ import {
     FiUser,
     FiFilter,
 } from 'react-icons/fi';
+import { filtrarCliente } from '../../utils/textUtils';
 
 const fadeUp = keyframes`
     from { opacity: 0; transform: translateY(24px); }
@@ -539,7 +540,7 @@ const NotasFiscais = () => {
                         <Select
                             allowClear
                             showSearch
-                            optionFilterProp="label"
+                            filterOption={filtrarCliente(clientes)}
                             placeholder="Cliente"
                             value={filtroClienteId}
                             onChange={(v) => { setFiltroClienteId(v); if (v) setFiltroFornecedorId(undefined); }}

@@ -7,6 +7,7 @@ import * as clienteService from '../../services/clienteService';
 import * as fornecedorService from '../../services/fornecedorService';
 import * as parcelaService from '../../services/parcelaService';
 import { Form, Input, Select, InputNumber, message, Spin, Table, Modal, Tag, Tooltip, Popconfirm, Button, Row, Col } from 'antd';
+import { filtrarCliente } from '../../utils/textUtils';
 
 const fadeUp = keyframes`
   from { opacity: 0; transform: translateY(24px); }
@@ -609,7 +610,7 @@ const ContaForm = () => {
                     <Select
                       allowClear
                       showSearch
-                      optionFilterProp="label"
+                      filterOption={filtrarCliente(clientes)}
                       placeholder="Selecione o cliente"
                       options={clientes.map((c) => ({ value: c.id, label: c.nomeCompleto || c.nome || `Cliente #${c.id}` }))}
                       onChange={() => form.setFieldValue('fornecedorId', undefined)}
