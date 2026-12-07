@@ -202,7 +202,7 @@ function PecaEdit() {
             navigate('/admin/pecas');
         } catch (error) {
             console.error('Erro ao atualizar peça:', error);
-            message.error('Falha ao atualizar peça.');
+            message.error(error.message || 'Falha ao atualizar peça.');
         } finally {
             setIsSubmitting(false);
         }

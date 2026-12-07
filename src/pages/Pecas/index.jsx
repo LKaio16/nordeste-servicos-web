@@ -262,7 +262,7 @@ function PecasPage() {
       message.success('Peça excluída com sucesso!');
     } catch (err) {
       console.error('Erro ao deletar peça:', err);
-      const errorMessage = err.response?.data?.message || 'Falha ao excluir a peça. Verifique se ela não está associada a orçamentos ou ordens de serviço.';
+      const errorMessage = err.response?.data?.message || err.message || 'Falha ao excluir a peça. Verifique se ela não está associada a orçamentos ou ordens de serviço.';
       message.error(errorMessage);
     }
   };

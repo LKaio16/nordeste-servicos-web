@@ -451,7 +451,7 @@ function OrdemServicoDetailPage() {
             setEditTempoModalOpen(false);
             await refreshRegistrosTempo();
         } catch (e) {
-            message.error('Erro ao atualizar registro de tempo.');
+            message.error(e?.message || 'Erro ao atualizar registro de tempo.');
         }
     };
 
@@ -461,7 +461,7 @@ function OrdemServicoDetailPage() {
             message.success('Registro de tempo excluído.');
             await refreshRegistrosTempo();
         } catch (e) {
-            message.error('Erro ao excluir registro de tempo.');
+            message.error(e?.message || 'Erro ao excluir registro de tempo.');
         }
     };
 
@@ -491,7 +491,7 @@ function OrdemServicoDetailPage() {
             setNovoTempoModalOpen(false);
             await refreshRegistrosTempo();
         } catch (e) {
-            message.error('Erro ao criar registro de tempo.');
+            message.error(e?.message || 'Erro ao criar registro de tempo.');
         } finally {
             setNovoTempoSaving(false);
         }
@@ -503,7 +503,7 @@ function OrdemServicoDetailPage() {
             message.success('Registro de tempo finalizado!');
             await refreshRegistrosTempo();
         } catch (e) {
-            message.error('Erro ao finalizar registro de tempo.');
+            message.error(e?.message || 'Erro ao finalizar registro de tempo.');
         }
     };
 

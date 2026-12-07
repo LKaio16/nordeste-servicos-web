@@ -320,7 +320,7 @@ function OrdemServicoEditPage() {
             navigate(`/admin/os/detalhes/${id}`);
         } catch (err) {
             console.error('Falha ao atualizar OS:', err);
-            message.error('Falha ao atualizar a Ordem de Serviço.');
+            message.error(err.message || 'Falha ao atualizar a Ordem de Serviço.');
         } finally {
             setIsSubmitting(false);
         }

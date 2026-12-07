@@ -215,7 +215,7 @@ function ServicosPage() {
       message.success('Serviço excluído com sucesso!');
     } catch (err) {
       console.error('Erro ao excluir o tipo de serviço:', err);
-      const errorMessage = err.response?.data?.message || 'Falha ao excluir o serviço. Verifique se ele não está associado a orçamentos ou ordens de serviço.';
+      const errorMessage = err.message || 'Falha ao excluir o serviço. Verifique se ele não está associado a orçamentos ou ordens de serviço.';
       message.error(errorMessage);
     }
   };

@@ -848,7 +848,7 @@ const OrdensServicoPage = () => {
             message.success('Ordem de serviço excluída com sucesso!');
         } catch (err) {
             console.error('Erro ao deletar ordem de serviço:', err);
-            message.error('Falha ao excluir a Ordem de Serviço.');
+            message.error(err.message || 'Falha ao excluir a Ordem de Serviço.');
         }
         setDeleteTarget(null);
     };
@@ -859,7 +859,7 @@ const OrdensServicoPage = () => {
             message.success('Download iniciado!');
         } catch (err) {
             console.error('Erro ao baixar PDF:', err);
-            message.error('Falha ao baixar o PDF.');
+            message.error(err.message || 'Falha ao baixar o PDF.');
         }
     };
 

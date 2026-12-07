@@ -156,11 +156,46 @@ api.interceptors.request.use(
     (error) => Promise.reject(error),
 );
 
+const TECHNICAL_MESSAGE = /exception|statement|sql|constraint|could not|json parse|\bjava\.|\borg\./i;
+
+const readErrorBody = async (data) => {
+    if (!(data instanceof Blob)) return data;
+    try {
+        return JSON.parse(await data.text());
+    } catch {
+        return null;
+    }
+};
+
+// Faz error.message carregar o motivo informado pela API, para as telas exibirem ao usuário
+const applyFriendlyMessage = async (error) => {
+    if (!error.response) {
+        error.message = 'Sem conexão com o servidor. Verifique sua internet e tente novamente.';
+        return;
+    }
+
+    const { status } = error.response;
+    const body = await readErrorBody(error.response.data);
+    let text = typeof body?.message === 'string' ? body.message.trim() : '';
+
+    if (status >= 500 && (!text || text.length > 160 || TECHNICAL_MESSAGE.test(text))) {
+        text = 'Erro no servidor. Tente novamente em instantes.';
+        if (body && typeof body === 'object') body.message = text;
+    }
+
+    if (text) error.message = text;
+};
+
 api.interceptors.response.use(
     (response) => response,
     async (error) => {
         const originalRequest = error.config;
         const status = error.response?.status;
+
+        // Cancelamentos e falhas do refresh no interceptor de requisição já têm mensagem própria
+        if (error.isAxiosError && error.code !== 'ERR_CANCELED') {
+            await applyFriendlyMessage(error);
+        }
 
         if (status !== 401 || originalRequest._retry || isAuthEndpoint(originalRequest.url || '')) {
             return Promise.reject(error);

@@ -107,7 +107,7 @@ export const downloadOsPdf = async (id) => {
         window.URL.revokeObjectURL(url);
     } catch (error) {
         console.error("Erro ao baixar PDF da OS:", error);
-        throw new Error("Não foi possível baixar o PDF da Ordem de Serviço.");
+        throw new Error(error.message || "Não foi possível baixar o PDF da Ordem de Serviço.");
     }
 };
 
